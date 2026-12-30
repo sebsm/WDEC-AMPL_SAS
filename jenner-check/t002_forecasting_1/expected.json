@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-30T04:58:48.963739Z",
+  "_captured_run_id": "r_33591d3669894997b8d0393e4e785b04",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Option OBS changed to 100.",
+    "NOTE: The data set WORK.A has 1000 observations and 8 variables.",
+    "NOTE: DATA statement used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,142 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          title1 'Symulacja ARMA(2,3)';
+5          data a;
+6          u1=0; u2=0; a1=0; a2=0; a3=0;
+7          do i = -100 to 2000;
+8          a= 0.4*rannor (32565);
+9          u = 5.0+0.14*u1 + 0.71*u2 + a - 0.5*a1 + 0.7*a2+0.2*a3;
+10         if i > 0 then output;
+11         u2=u1; u1 = u; a3=a2; a2 = a1; a1 = a;
+12         end;
+13         run;
+
+NOTE: The data set WORK.A has 1000 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+14         proc means data=a mean max min std;
+15         title 'Statystyki dla a';
+16         run;
+NOTE: There were 100 observations read from the data set WORK.A.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+17         proc sgplot data=a;
+18         series y=u x=i;
+19         title 'zbior ARIMA(2,3)';
+20         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+21         title "Arima 1 1";
+22         proc arima data=a;
+23         identify var=u scan;
+24         estimate p=1 q=1;
+25         run;
+26         forecast lead=12 id=i out=result1;
+27         quit;
+NOTE: The data set WORK.RESULT1 has 112 observations and 7 variables.
+NOTE: PROCEDURE ARIMA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+28
+29         data result1;
+30         	set result1;
+31         	MSE = residual*residual;
+32         run;
+
+NOTE: There were 100 observations read from the data set WORK.RESULT1.
+NOTE: The data set WORK.RESULT1 has 100 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33
+34         	proc means data = result1 mean;
+35         	title "Set 1";
+36         	var MSE;
+37         	run;
+NOTE: There were 100 observations read from the data set WORK.RESULT1.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+38
+39         title "Arima 2 3";
+40         proc arima data=a;
+41         identify var=u scan;
+42         estimate p=2 q=3;
+43         run;
+44         forecast lead=12 id=i out=result2;
+45         quit;
+NOTE: The data set WORK.RESULT2 has 112 observations and 7 variables.
+NOTE: PROCEDURE ARIMA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+46         data result2;
+47         	set result2;
+48         	MSE = residual*residual;
+49         	run;
+
+NOTE: There were 100 observations read from the data set WORK.RESULT2.
+NOTE: The data set WORK.RESULT2 has 100 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+50
+51         proc means data=result2 mean;
+52         	title "Set 2";
+53         	var MSE;
+54         run;
+NOTE: There were 100 observations read from the data set WORK.RESULT2.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+55         /*
+56         data a;
+57         u1=0; u2=0; a1=0; a2=0; a3=0;
+58         do i = -100 to 2000;
+59         a= 0.4*rannor (32565);
+60         u = 5.0+0.14*u1 + 0.71*u2 + a - 0.5*a1 + 0.7*a2+0.2*a3;
+61         if i > 0 then output;
+62         u2=u1; u1 = u; a3=a2; a2 = a1; a1 = a;
+63         end;
+64         run;
+65         proc arima data=a;
+66         identify var=u nlag=24;
+67         run;
+68         estimate p=1 q=1;
+69         run;
+70         outlier;
+71         run;
+72         forecast lead=12 interval=100 id=i out=results;
+73         run;
+74         identify var=u(1);
+75         run;
+76         estimate p=1 q=1;
+77         run;
+78         outlier;
+79         run;
+80         forecast lead=12 interval=100 id=i out=results1;
+81         run;
+82         quit;

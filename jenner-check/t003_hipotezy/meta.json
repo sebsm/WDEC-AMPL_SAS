@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_hipotezy",
+  "source_file": "WDEC Hipotezy/Hipotezy.sas",
+  "source_blob_sha": "b069d4e434fd2be611c5dec9c8b1d30e33955bf5",
+  "source_commit": "987fd3ad9fd1afbf0f710f0802c11c0953c467c4",
+  "notes": "ANOVA/GLM hypothesis lab; ads.sas7bdat and ads1.sas7bdat replaced by small inline mock tables with the same columns; later SS-by-hand section not included"
+}
