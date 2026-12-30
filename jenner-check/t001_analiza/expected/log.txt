@@ -1,0 +1,200 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* create library */
+5          /* LIB5 points at the WORK library for the hosted run */
+6          libname LIB5 (work);
+NOTE: Libref LIB5 was successfully assigned as follows:
+      Levels:           1
+      Engine(1):        PARQUET
+      Physical Name(1): /tmp/work/r_455e0bb0038a4966a58fa34c0a76ecff/work/6b3e54bc-c628-4505-ba12-79138f555d75
+7
+8          /* import txt file - the sample rows are read inline (first 40 rows of t_dane_2.txt) */
+9          data LIB5.t_dane_lib5;
+10         	infile datalines dlm=";";
+11         	input VAR1 VAR2 $ VAR3 VAR4 VAR5;
+12         datalines;
+53         ;
+54         run;
+
+NOTE: The data set LIB5.T_DANE_LIB5 has 40 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+55
+56         data LIB5.t_dane_lib5_2;
+57         	set LIB5.t_dane_lib5;
+58         run;
+
+NOTE: There were 40 observations read from the data set LIB5.T_DANE_LIB5.
+NOTE: The data set LIB5.T_DANE_LIB5_2 has 40 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59
+60         /* histogram VAR3 */
+61         proc univariate data=LIB5.t_dane_lib5;
+62         	var VAR3;
+63         	histogram;
+64         run;
+NOTE: There were 40 observations read from the data set LIB5.T_DANE_LIB5.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+65
+66         /* VAR5 ~ VAR1 */
+67         proc sgplot data=LIB5.t_dane_lib5;
+68         	/*plot*/
+69         	scatter x=VAR1 y=VAR5;
+70         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+71
+72         /* proc means for VAR5 */
+73         proc means data=LIB5.t_dane_lib5 N NMISS MAX MIN MEAN;
+74         	var VAR5;
+75         run;
+NOTE: There were 40 observations read from the data set LIB5.T_DANE_LIB5.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+76
+77         /* proc means for classified data (using class) */
+78         proc means data=LIB5.t_dane_lib5 N NMISS MAX MIN MEAN;
+79         	var VAR5;
+80         	class VAR2;
+81         run;
+NOTE: There were 40 observations read from the data set LIB5.T_DANE_LIB5.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+82
+83         /* proc means for classified data (using by) */
+84         proc sort data=LIB5.t_dane_lib5 out=LIB5.t_dane_lib5_mean;
+85         	by VAR2;
+86         run;
+NOTE: There were 40 observations read from the data set LIB5.T_DANE_LIB5.
+NOTE: The data set LIB5.T_DANE_LIB5_MEAN has 40 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+87
+88         proc means data=LIB5.t_dane_lib5_mean N NMISS MAX MIN MEAN;
+89         	by VAR2;
+90         	var VAR5;
+91         run;
+NOTE: There were 40 observations read from the data set LIB5.T_DANE_LIB5_MEAN.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+92
+93         /* proc reg for even ids */
+94         proc reg data=LIB5.t_dane_lib5;
+95         	model VAR5=VAR1;
+96         	where (VAR2="s4_parz");
+97         	run;
+98
+99         	/* a = 40.97727, b = 14.86533 */
+100        	/* Task 8. */
+101        data LIB5.reg;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+102        	set LIB5.t_dane_lib5;
+103        	ye=40.97727+ 14.86533 * VAR1;
+104        	where (VAR2="s4_niep");
+105        run;
+
+NOTE: There were 20 observations read from the data set LIB5.T_DANE_LIB5.
+      WHERE VAR2='s4_niep';
+NOTE: The data set LIB5.REG has 20 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+106
+107        /* Task 9. */
+108        proc sgplot data=LIB5.reg (obs=10);
+109        	/*plot*/
+110        	scatter x=VAR1 y=ye;
+111        run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+112
+113        proc sgplot data=LIB5.reg (obs=10);
+114        	scatter x=VAR1 y=VAR5;
+115        run;
+NOTE: Listing image output written to ./ods_output/sgplot2.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+116
+117        proc sgplot data=LIB5.reg (obs=100);
+118        	/*plot*/
+119        	scatter x=VAR1 y=ye;
+120        run;
+NOTE: Listing image output written to ./ods_output/sgplot3.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+121
+122        proc sgplot data=LIB5.reg (obs=100);
+123        	scatter x=VAR1 y=VAR5;
+124        run;
+NOTE: Listing image output written to ./ods_output/sgplot4.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+125
+126        proc sgplot data=LIB5.reg;
+127        	/*plot*/
+128        	scatter x=VAR1 y=ye;
+129        run;
+NOTE: Listing image output written to ./ods_output/sgplot5.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+130
+131        proc sgplot data=LIB5.reg;
+132        	scatter x=VAR1 y=VAR5;
+133        run;
+NOTE: Listing image output written to ./ods_output/sgplot6.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+

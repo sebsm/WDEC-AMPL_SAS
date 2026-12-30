@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_analiza",
+  "source_file": "WDEC 5/Analiza.sas",
+  "source_blob_sha": "d50510f6c742889e864675c5729a4da251b74bfd",
+  "source_commit": "987fd3ad9fd1afbf0f710f0802c11c0953c467c4",
+  "notes": "Lab 5 analysis (UNIVARIATE, SGPLOT, MEANS, REG); library and import paths replaced by 40 inline rows from t_dane_2.txt and WORK"
+}

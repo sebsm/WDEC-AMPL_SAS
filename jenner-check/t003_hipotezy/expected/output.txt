@@ -1,0 +1,240 @@
+                                                   The Jenner System            04:58 Wednesday, December 30, 2026     1
+
+                                                Obs      Ad       Sales
+
+                                                  1    display      58
+                                                  2    display      52
+                                                  3    display      60
+                                                  4    display      49
+                                                  5    display      50
+                                                  6    display      65
+                                                  7    display      51
+                                                  8    display      59
+                                                  9    paper        82
+                                                 10    paper        65
+
+                                                   The Jenner System            04:58 Wednesday, December 30, 2026     2
+
+                                            Obs      Ad       Area     Sales
+
+                                              1    display    urban      55
+                                              2    display    urban      58
+                                              3    display    urban      63
+                                              4    display    urban      67
+                                              5    display    rural      48
+                                              6    display    rural      47
+                                              7    display    rural      53
+                                              8    display    rural      49
+                                              9    paper      urban      73
+                                             10    paper      urban      76
+
+                                                   The Jenner System            04:58 Wednesday, December 30, 2026     3
+
+------------------------------------------------------ Ad=display ------------------------------------------------------
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : Sales
+
+                                                                       N
+                               N         Maximum         Minimum    Miss            Mean
+                               ---------------------------------------------------------
+                               8      65.0000000      49.0000000       0      55.5000000
+                               ---------------------------------------------------------
+
+
+------------------------------------------------------- Ad=paper -------------------------------------------------------
+
+                                               Analysis Variable : Sales
+
+                                                                       N
+                               N         Maximum         Minimum    Miss            Mean
+                               ---------------------------------------------------------
+                               8      82.0000000      65.0000000       0      72.7500000
+                               ---------------------------------------------------------
+
+
+------------------------------------------------------ Ad=people -------------------------------------------------------
+
+                                               Analysis Variable : Sales
+
+                                                                       N
+                               N         Maximum         Minimum    Miss            Mean
+                               ---------------------------------------------------------
+                               8      76.0000000      59.0000000       0      65.8750000
+                               ---------------------------------------------------------
+
+
+------------------------------------------------------- Ad=radio -------------------------------------------------------
+
+                                               Analysis Variable : Sales
+
+                                                                       N
+                               N         Maximum         Minimum    Miss            Mean
+                               ---------------------------------------------------------
+                               8      80.0000000      63.0000000       0      72.2500000
+                               ---------------------------------------------------------
+
+                                                   The Jenner System            04:58 Wednesday, December 30, 2026     4
+
+------------------------------------------------------ Ad=display ------------------------------------------------------
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : Sales
+
+                                                                       N
+                               N         Maximum         Minimum    Miss            Mean
+                               ---------------------------------------------------------
+                               8      67.0000000      47.0000000       0      55.0000000
+                               ---------------------------------------------------------
+
+
+------------------------------------------------------- Ad=paper -------------------------------------------------------
+
+                                               Analysis Variable : Sales
+
+                                                                       N
+                               N         Maximum         Minimum    Miss            Mean
+                               ---------------------------------------------------------
+                               8      81.0000000      61.0000000       0      70.8750000
+                               ---------------------------------------------------------
+
+
+------------------------------------------------------ Ad=people -------------------------------------------------------
+
+                                               Analysis Variable : Sales
+
+                                                                       N
+                               N         Maximum         Minimum    Miss            Mean
+                               ---------------------------------------------------------
+                               8      78.0000000      59.0000000       0      69.3750000
+                               ---------------------------------------------------------
+
+
+------------------------------------------------------- Ad=radio -------------------------------------------------------
+
+                                               Analysis Variable : Sales
+
+                                                                       N
+                               N         Maximum         Minimum    Miss            Mean
+                               ---------------------------------------------------------
+                               8      84.0000000      67.0000000       0      73.2500000
+                               ---------------------------------------------------------
+
+                                                   The Jenner System            04:58 Wednesday, December 30, 2026     5
+
+------------------------------------------------------ Area=rural ------------------------------------------------------
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : Sales
+
+                                                                        N
+                                N         Maximum         Minimum    Miss            Mean
+                               ----------------------------------------------------------
+                               16      75.0000000      47.0000000       0      61.8125000
+                               ----------------------------------------------------------
+
+
+------------------------------------------------------ Area=urban ------------------------------------------------------
+
+                                               Analysis Variable : Sales
+
+                                                                        N
+                                N         Maximum         Minimum    Miss            Mean
+                               ----------------------------------------------------------
+                               16      84.0000000      55.0000000       0      72.4375000
+                               ----------------------------------------------------------
+
+                                 Statystyki sprzedazy dla poszczegolnych typow reklamy                                 6
+                                                                                04:58 Wednesday, December 30, 2026
+
+                                                   The GLM Procedure
+                                                Class Level Information            
+
+                                     Class       Levels  Values                    
+                                     --------  --------  --------------------------
+                                     Ad               4  display paper people radio
+
+                                         Number of Observations Read        32
+                                         Number of Observations Used        32
+
+                                 Statystyki sprzedazy dla poszczegolnych typow reklamy                                 7
+                                                                                04:58 Wednesday, December 30, 2026
+
+                                                   The GLM Procedure
+                                               Dependent Variable: Sales                       
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   3  1547.843750   515.947917     11.03    <.0001
+                        Error                  28  1309.875000    46.781250                    
+                        Corrected Total        31  2857.718750                                 
+
+                                       R-Square  Coeff Var  Root MSE  Sales Mean
+                                       --------  ---------  --------  ----------
+                                       0.541636   10.27076  6.839682    66.59375
+
+                            Source          DF    Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Ad               3  1547.843750   515.947917     11.03    <.0001
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Ad               3  1547.843750   515.947917     11.03    <.0001
+
+                                                                Standard                    
+                           Parameter                Estimate       Error   t Value  Pr > |t|
+                           -----------------  --------------  ----------  --------  --------
+                           Intercept           72.25000000 B  2.41819277     29.88    <.0001
+                           Ad        display  -16.75000000 B  3.41984101     -4.90    <.0001
+                           Ad        paper      0.50000000 B  3.41984101      0.15    0.8848
+                           Ad        people    -6.37500000 B  3.41984101     -1.86    0.0728
+                           Ad        radio      0.00000000 B           .         .         .
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
+                                 Statystyki sprzedazy dla poszczegolnych typow reklamy                                 8
+                                                                                04:58 Wednesday, December 30, 2026
+
+                                                   The GLM Procedure
+                                                Class Level Information            
+
+                                     Class       Levels  Values                    
+                                     --------  --------  --------------------------
+                                     Ad               4  display paper people radio
+                                     Area             2  rural urban               
+
+                                         Number of Observations Read        32
+                                         Number of Observations Used        32
+
+                                 Statystyki sprzedazy dla poszczegolnych typow reklamy                                 9
+                                                                                04:58 Wednesday, December 30, 2026
+
+                                                   The GLM Procedure
+                                               Dependent Variable: Sales                       
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   4  2532.375000   633.093750     34.25    <.0001
+                        Error                  27   499.125000    18.486111                    
+                        Corrected Total        31  3031.500000                                 
+
+                                       R-Square  Coeff Var  Root MSE  Sales Mean
+                                       --------  ---------  --------  ----------
+                                       0.835354   6.405285  4.299548    67.12500
+
+                            Source          DF    Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Ad               3  1629.250000   543.083333     29.38    <.0001
+                            Area             1   903.125000   903.125000     48.85    <.0001
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Ad               3  1629.250000   543.083333     29.38    <.0001
+                            Area             1   903.125000   903.125000     48.85    <.0001
+

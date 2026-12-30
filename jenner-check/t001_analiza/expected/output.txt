@@ -1,0 +1,144 @@
+                                                   The Jenner System            04:58 Wednesday, December 30, 2026     1
+
+                                                The UNIVARIATE Procedure
+                                                    Variable:  VAR3
+
+                                                        Moments
+
+                            N                          40    Sum Weights                 40
+                            Mean               1.21771695    Sum Observations    48.7086779
+                            Std Deviation      1.41999433    Variance            2.01638391
+                            Skewness           0.32532387    Kurtosis            -1.1855501
+                            Uncorrected SS     137.952355    Corrected SS        78.6389724
+                            Coeff Variation    116.611199    Std Error Mean      0.22452082
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     1.217717     Std Deviation            1.41999
+                                 Median   0.891917     Variance                 2.01638
+                                 Mode      .           Range                    4.83222
+                                                       Interquartile Range      2.69784
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  5.423626    Pr > |t|    <.0001
+                                    Sign           M        10    Pr >= |M|   0.0022
+                                    Signed Rank    S       309    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                               Level            Quantile
+
+                                               100% Max        3.9350726
+                                               99%             3.9350726
+                                               95%             3.5710773
+                                               90%             3.1571918
+                                               75% Q3          2.6580022
+                                               50% Median      0.8919172
+                                               25% Q1         -0.0398349
+                                               10%            -0.4598362
+                                               5%             -0.7436626
+                                               1%             -0.8971449
+                                               0% Min         -0.8971449
+
+
+                                                  Extreme Observations
+ 
+                                      ------Lowest------        -----Highest-----
+ 
+                                          Value      Obs           Value      Obs
+
+                                      -0.897145       32         3.15529        3
+                                      -0.746535       40         3.15909       33
+                                      -0.740790       28         3.29744       16
+                                      -0.610537        7         3.84472       29
+                                      -0.309135       38         3.93507       34
+
+                                                   The Jenner System            04:58 Wednesday, December 30, 2026     2
+
+                                                  The MEANS Procedure
+
+                                                Analysis Variable : VAR5
+
+                                        N
+                                N    Miss         Maximum         Minimum            Mean
+                               ----------------------------------------------------------
+                               40       0     674.1853689      16.4508137     309.7735932
+                               ----------------------------------------------------------
+
+                                                   The Jenner System            04:58 Wednesday, December 30, 2026     3
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : VAR5
+
+                                   N             N
+                     VAR2        Obs     N    Miss         Maximum         Minimum            Mean
+                     -----------------------------------------------------------------------------
+                     s4_niep      20    20       0     612.3496287      16.4508137     302.0279274
+
+                     s4_parz      20    20       0     674.1853689      31.1938689     317.5192590
+                     -----------------------------------------------------------------------------
+
+                                                   The Jenner System            04:58 Wednesday, December 30, 2026     4
+
+----------------------------------------------------- VAR2=s4_niep -----------------------------------------------------
+
+                                                  The MEANS Procedure
+
+                                                Analysis Variable : VAR5
+
+                                        N
+                                N    Miss         Maximum         Minimum            Mean
+                               ----------------------------------------------------------
+                               20       0     612.3496287      16.4508137     302.0279274
+                               ----------------------------------------------------------
+
+
+----------------------------------------------------- VAR2=s4_parz -----------------------------------------------------
+
+                                                Analysis Variable : VAR5
+
+                                        N
+                                N    Miss         Maximum         Minimum            Mean
+                               ----------------------------------------------------------
+                               20       0     674.1853689      31.1938689     317.5192590
+                               ----------------------------------------------------------
+
+                                                   The Jenner System            04:58 Wednesday, December 30, 2026     5
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                Dependent Variable: VAR5                                                
+
+                                         Number of Observations Read        20
+                                         Number of Observations Used        20
+
+                                                  Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares     Square   F Value    Pr > F
+                           ---------------  --------  --------  ---------  --------  --------
+                           Model                   1    596376     596376    786.23    <.0001
+                           Error                  18     13654  758.52840                    
+                           Corrected Total        19    610030                               
+
+                               Root MSE            27.54139    R-Square            0.9776
+                               Dependent Mean     317.51926    Adj R-Sq            0.9764
+                               Coeff Var            8.67393
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1    3.07865  12.79384      0.24    0.8126
+                              VAR1              1   14.97336   0.53400     28.04    <.0001
+

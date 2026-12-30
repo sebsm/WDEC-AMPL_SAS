@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_forecasting_1",
+  "source_file": "WDEC Forecasting 1/Forecasting 1.sas",
+  "source_blob_sha": "24b184d2f2387b0f8a4c7c61b12d29a5e06d217a",
+  "source_commit": "987fd3ad9fd1afbf0f710f0802c11c0953c467c4",
+  "notes": "ARMA(2,3) simulation with PROC ARIMA forecasts; script unchanged"
+}
